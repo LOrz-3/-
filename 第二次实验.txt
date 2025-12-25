@@ -1,0 +1,206 @@
+#include <iostream>
+#include <vector>
+#include <algorithm>
+#include <unordered_set>
+
+bool bubbleSort(std::vector<int>& money) {
+    int n = money.size();
+    std::unordered_set<std::string> seenStates;
+    bool swapped;
+    do {
+        swapped = false;
+        for (int i = 0; i < n - 1; ++i) {
+            if (money[i] < money[i + 1]) {
+
+                money[i]++;
+                if(money[i] == money[i + 1])
+                    return false;
+                money[i + 1]--;
+
+                std::swap(money[i], money[i + 1]);
+                swapped = true;
+                
+            }
+        }
+        --n;
+    } while (swapped);
+    return true;
+}
+
+
+int main() {
+    int n;
+    std::cin >> n;
+
+    std::vector<int> money(n);
+    for (int i = 0; i < n; ++i) {
+        std::cin >> money[i];
+    }
+
+    if (bubbleSort(money)) {
+        for (int i = 0; i < n; ++i) {
+            if (i > 0) {
+                std::cout << " ";
+            }
+            std::cout << money[i];
+        }
+        std::cout << std::endl;
+    } else {
+        std::cout << "unsortable!" << std::endl;
+    }
+
+    return 0;
+}
+
+def main():
+    import sys
+    input = sys.stdin.read
+    data = input().strip().split('\n')
+    
+    n = int(data[0])
+    users = []
+    
+    for line in data[1:]:
+        parts = line.split()
+        name = parts[0]
+        k = int(parts[1])
+        tags = set(map(int, parts[2:]))
+        
+        unique_tags_count = len(tags)
+        average_tag_frequency = k / unique_tags_count if unique_tags_count > 0 else 0
+        
+        users.append((name, unique_tags_count, average_tag_frequency))
+    
+    users.sort(key=lambda x: (-x[1], x[2]))
+    
+    top_3_users = [user[0] for user in users[:3]]
+    
+    while len(top_3_users) < 3:
+        top_3_users.append('-')
+    
+    print(' '.join(top_3_users))
+
+if __name__ == "__main__":
+    main()
+
+#include <iostream>
+#include <vector>
+#include <cassert>
+#include <cmath>
+
+// 计算一个数字的各位数字之和
+int digit_sum(int number) {
+    int sum = 0;
+    while (number > 0) {
+        sum += number % 10;
+        number /= 10;
+    }
+    return sum;
+}
+
+// 找到第m大的数字
+int find_mth_number(int n, int m) {
+    assert(m >= 1 && m <= n); // 确保m在有效范围内
+
+    std::vector<std::vector<int>> buckets(9 * static_cast<int>(std::log10(n)) + 1);
+
+    for (int i = 1; i <= n; ++i) {
+        int sum = digit_sum(i);
+        buckets[sum].push_back(i);
+    }
+
+    int count = 0;
+    for (const auto& bucket : buckets) {
+        for (int num : bucket) {
+            ++count;
+            if (count == m) {
+                return num;
+            }
+        }
+    }
+
+    // 如果没有找到合适的数字，返回一个错误码
+    return -1;
+}
+
+int main() {
+    int n, m;
+    std::cin >> n >> m;
+    int result = find_mth_number(n, m);
+
+    if (result != -1) {
+        std::cout << result << std::endl;
+    } else {
+        std::cerr << "Error: Unable to find the requested number." << std::endl;
+    }
+
+    return 0;
+}
+
+#include <iostream>
+#include <vector>
+#include <algorithm>
+
+int main() {
+    long long n,i = 0;
+    std::cin >> n;
+    std::vector<int> arr(n);
+    while(std::cin >> arr[i])
+        i++;
+
+    for(int j = 0; j < n; j++){
+        auto min_index = std::min_element(arr.begin() + j, arr.begin() + n);
+        if (min_index != arr.begin() + j) {
+            std::swap(arr[j], *min_index);
+        }
+        
+        if(j < n - 1) {
+            std::cout << "step " << (j + 1) << ": ";
+            for(int k = 0; k < n; k++)
+                if(k < n - 1)
+                    std::cout << arr[k] << ' ';
+                else
+                    std::cout << arr[k] << ' ';
+            std::cout << std::endl;
+        }
+        else {
+            std::cout << "sorted array: ";
+            for(int k = 0; k < n; k++)
+                if(k < n - 1)
+                    std::cout << arr[k] << ' ';
+                else
+                    std::cout << arr[k] << ' ';
+        }
+    }
+    return 0;
+}
+
+#include <iostream>
+#include <vector>
+#include <algorithm>
+
+int main() {
+    int N;
+    std::cin >> N; // 读取序列长度
+
+    std::vector<int> sequence(N);
+    std::vector<int> oddNumbers;
+
+    for (int i = 0; i < N; ++i) {
+        std::cin >> sequence[i];
+        if (sequence[i] % 2 != 0) {
+            oddNumbers.push_back(sequence[i]);
+        }
+    }
+
+    std::sort(oddNumbers.begin(), oddNumbers.end());
+
+    for (size_t i = 0; i < oddNumbers.size(); ++i) {
+        if (i > 0) {
+            std::cout << ","; // 在数字之间输出逗号
+        }
+        std::cout << oddNumbers[i];
+    }
+
+    return 0;
+}
